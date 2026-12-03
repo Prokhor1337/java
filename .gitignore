@@ -1,0 +1,7 @@
+target/
+.idea/
+*.iml
+.classpath
+.project
+.settings/
+pract9_report.docx
