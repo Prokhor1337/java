@@ -27,5 +27,7 @@ public class Main {
         System.out.println("d.position -> " + d.position);
         System.out.println("d.describe() -> " + d.describe());
         d.work();
+
+        // Manager m = new Employee("Олег"); // error: incompatible types: Employee cannot be converted to Manager
     }
 }
