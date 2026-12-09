@@ -2,7 +2,6 @@ package model;
 
 public class ModelTester {
     public static void testAccess() {
-        System.out.println("--- Доступ з класу ModelTester (пакет model) ---");
         Book book = new Book();
 
         // System.out.println(book.title); // error: title has private access in Book

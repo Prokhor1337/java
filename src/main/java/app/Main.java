@@ -8,7 +8,6 @@ public class Main {
     public static void main(String[] args) {
         ModelTester.testAccess();
 
-        System.out.println("--- Доступ з класу Main (пакет app) ---");
         Book book1 = new Book();
 
         // System.out.println(book1.title);  // error: title has private access in Book
@@ -17,7 +16,6 @@ public class Main {
         System.out.println("Доступ до isAvailable (public): " + book1.isAvailable);
         System.out.println();
 
-        System.out.println("--- Конструктори ---");
         Book book2 = new Book("Кобзар", "Т. Шевченко", 1840, true);
         Book book3 = new Book("Тіні забутих предків", "М. Коцюбинський");
 
@@ -26,19 +24,16 @@ public class Main {
         book3.displayInfo();
         System.out.println();
 
-        System.out.println("--- Конструктор без this ---");
         BookWithoutThis bookNoThis = new BookWithoutThis("Кобзар", "Т. Шевченко", 1840, true);
         bookNoThis.displayInfo();
         System.out.println();
 
-        System.out.println("--- static ---");
         System.out.println("Book.totalBooks (static, спільне): " + Book.totalBooks);
         System.out.println("Book.getTotalBooks() (статичний метод): " + Book.getTotalBooks());
         System.out.println("id: book1 = " + book1.id + ", book2 = " + book2.id + ", book3 = " + book3.id
             + " (у кожного об'єкта своє)");
         System.out.println();
 
-        System.out.println("--- final ---");
         final int localFinal = 10;
         System.out.println("book2.id (final-поле) = " + book2.id);
         System.out.println("localFinal (final-змінна) = " + localFinal);
