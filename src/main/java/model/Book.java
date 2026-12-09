@@ -1,15 +1,14 @@
 package model;
 
 public class Book {
-    private String title;            // private: доступне лише всередині Book
-    String author;                   // default: доступне в межах пакета model
-    protected int year;              // protected: пакет model + класи-нащадки
-    public boolean isAvailable;      // public: доступне звідусіль
+    private String title;
+    String author;
+    protected int year;
+    public boolean isAvailable;
 
-    public static int totalBooks = 0; // static: одне спільне поле для всіх об'єктів
-    public final int id;              // final: задається лише один раз у конструкторі
+    public static int totalBooks = 0;
+    public final int id;
 
-    // Конструктор 1: без параметрів, задає типові значення
     public Book() {
         this.title = "Невідома назва";
         this.author = "Невідомий автор";
@@ -20,7 +19,6 @@ public class Book {
         this.id = totalBooks;
     }
 
-    // Конструктор 2: з параметрами, this відокремлює поле від однойменного параметра
     public Book(String title, String author, int year, boolean isAvailable) {
         this.title = title;
         this.author = author;
@@ -31,12 +29,10 @@ public class Book {
         this.id = totalBooks;
     }
 
-    // Конструктор 3: викликає конструктор 2 через this(...)
     public Book(String title, String author) {
         this(title, author, 2026, true);
     }
 
-    // Статичний метод: викликається через ім'я класу Book.getTotalBooks()
     public static int getTotalBooks() {
         return totalBooks;
     }

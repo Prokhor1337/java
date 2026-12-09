@@ -1,8 +1,5 @@
 package model;
 
-// Дослід 3: той самий конструктор, але БЕЗ this.
-// Параметр затіняє поле, тому значення присвоюється самому параметру,
-// а поля об'єкта лишаються зі значеннями за замовчуванням (null, 0, false).
 public class BookWithoutThis {
     private String title;
     String author;

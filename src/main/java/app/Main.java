@@ -6,7 +6,6 @@ import model.ModelTester;
 
 public class Main {
     public static void main(String[] args) {
-        // Дослід 1: модифікатори доступу
         ModelTester.testAccess();
 
         System.out.println("--- Доступ з класу Main (пакет app) ---");
@@ -18,7 +17,6 @@ public class Main {
         System.out.println("Доступ до isAvailable (public): " + book1.isAvailable);
         System.out.println();
 
-        // Дослід 2: три види конструкторів
         System.out.println("--- Конструктори ---");
         Book book2 = new Book("Кобзар", "Т. Шевченко", 1840, true);
         Book book3 = new Book("Тіні забутих предків", "М. Коцюбинський");
@@ -28,13 +26,11 @@ public class Main {
         book3.displayInfo();
         System.out.println();
 
-        // Дослід 3: конструктор без this
         System.out.println("--- Конструктор без this ---");
         BookWithoutThis bookNoThis = new BookWithoutThis("Кобзар", "Т. Шевченко", 1840, true);
         bookNoThis.displayInfo();
         System.out.println();
 
-        // Дослід 4: static-поле, статичний метод і звичайне поле
         System.out.println("--- static ---");
         System.out.println("Book.totalBooks (static, спільне): " + Book.totalBooks);
         System.out.println("Book.getTotalBooks() (статичний метод): " + Book.getTotalBooks());
@@ -42,7 +38,6 @@ public class Main {
             + " (у кожного об'єкта своє)");
         System.out.println();
 
-        // Дослід 5: final
         System.out.println("--- final ---");
         final int localFinal = 10;
         System.out.println("book2.id (final-поле) = " + book2.id);
