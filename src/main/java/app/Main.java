@@ -28,7 +28,6 @@ public class Main {
         System.out.println("Завдання 1. Дослідження перевірюваних і неперевірюваних винятків");
 
         System.out.println("Дослід 1.1. Перевірюваний виняток (Checked Exception) з try-catch:");
-        // FileReader unhandled = new FileReader("grades.txt"); // error: unreported exception FileNotFoundException; must be caught or declared to be thrown
         try (FileReader reader = new FileReader("non_existing_file.txt")) {
             int charCode = reader.read();
             System.out.println("Прочитано символ: " + charCode);
@@ -37,7 +36,7 @@ public class Main {
         } catch (IOException e) {
             System.out.println("Перехоплено IOException: " + e.getMessage());
         }
-
+        // без try-catch: new FileReader("grades.txt"); -> error: unreported exception FileNotFoundException; must be caught or declared to be thrown
         System.out.println("\nДослід 1.2. Перевірюваний виняток, оголошений у сервісі через throws:");
         try {
             gradeService.openGradeFileWithThrows("non_existing_grades.txt");
@@ -56,7 +55,6 @@ public class Main {
         }
 
         System.out.println("\nДослід 1.4. Правильний порядок розміщення блоків catch:");
-        // catch (Exception e) {...} catch (IOException e) {...} // error: exception IOException has already been caught
         try (FileReader reader = new FileReader("non_existing_file.txt")) {
             int charCode = reader.read();
             System.out.println("Прочитано символ: " + charCode);
@@ -67,7 +65,7 @@ public class Main {
         } catch (Exception e) {
             System.out.println("Обробка найзагальнішого базового Exception: " + e.getMessage());
         }
-
+        // catch (Exception e) перед catch (IOException e) -> error: exception IOException has already been caught
         System.out.println("\nДослід 1.5. Демонстрація блоку finally:");
         System.out.println("1) Випадок з помилкою:");
         testFinallyBlock(true);
