@@ -28,6 +28,7 @@ public class Main {
         System.out.println("Завдання 1. Дослідження перевірюваних і неперевірюваних винятків");
 
         System.out.println("Дослід 1.1. Перевірюваний виняток (Checked Exception) з try-catch:");
+        // FileReader unhandled = new FileReader("grades.txt"); // error: unreported exception FileNotFoundException; must be caught or declared to be thrown
         try (FileReader reader = new FileReader("non_existing_file.txt")) {
             int charCode = reader.read();
             System.out.println("Прочитано символ: " + charCode);
@@ -55,6 +56,7 @@ public class Main {
         }
 
         System.out.println("\nДослід 1.4. Правильний порядок розміщення блоків catch:");
+        // catch (Exception e) {...} catch (IOException e) {...} // error: exception IOException has already been caught
         try (FileReader reader = new FileReader("non_existing_file.txt")) {
             int charCode = reader.read();
             System.out.println("Прочитано символ: " + charCode);
