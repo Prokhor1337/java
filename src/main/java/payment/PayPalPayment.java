@@ -10,6 +10,6 @@ public class PayPalPayment extends BasePaymentMethod implements Refundable {
     @Override
     public void refund(double amount) {
         validateAmount(amount);
-        System.out.printf(Locale.US, "-> Повернення %.2f на рахунок PayPal виконано%n", amount);
+        System.out.printf(Locale.US, "-Повернення %.2f на рахунок PayPal виконано%n", amount);
     }
 }

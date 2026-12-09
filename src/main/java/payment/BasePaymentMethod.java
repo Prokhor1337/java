@@ -20,7 +20,7 @@ public abstract class BasePaymentMethod implements PaymentMethod {
     @Override
     public void pay(double amount) {
         validateAmount(amount);
-        System.out.printf(Locale.US, "-> Оплата %.2f %s%n", amount, getName());
+        System.out.printf(Locale.US, "-Оплата %.2f %s%n", amount, getName());
     }
 
     protected void validateAmount(double amount) {

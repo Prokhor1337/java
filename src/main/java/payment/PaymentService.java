@@ -36,7 +36,7 @@ public class PaymentService {
             refundable.refund(amount);
             notifier.notifyClient(String.format(Locale.US, "клієнта сповіщено про повернення %.2f", amount));
         } else {
-            System.out.printf("-> Повернення коштів неможливе: спосіб оплати '%s' не підтримує повернення%n",
+            System.out.printf("-Повернення коштів неможливе: спосіб оплати '%s' не підтримує повернення%n",
                     paymentMethod.getName());
         }
     }
