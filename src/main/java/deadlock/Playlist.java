@@ -17,6 +17,20 @@ public class Playlist {
         return tracks;
     }
 
+    public static void transferTrackUnsafe(Playlist from, Playlist to) {
+        synchronized (from) {
+            try {
+                Thread.sleep(50);
+            } catch (InterruptedException e) {
+                Thread.currentThread().interrupt();
+            }
+            synchronized (to) {
+                from.tracks--;
+                to.tracks++;
+            }
+        }
+    }
+
     public static void transferTrack(Playlist from, Playlist to) {
         Playlist first = from.id < to.id ? from : to;
         Playlist second = from.id < to.id ? to : from;
