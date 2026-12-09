@@ -43,5 +43,7 @@ public class Main {
         } catch (IllegalArgumentException e) {
             System.out.printf(Locale.US, "спроба встановити кількість -5 для позиції №%d -> відхилено%n", item1.getId());
         }
+
+        // order.internalAudit(); // error: internalAudit() is not public in Order; cannot be accessed from outside package
     }
 }
