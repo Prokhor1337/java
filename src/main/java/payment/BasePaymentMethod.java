@@ -1,5 +1,7 @@
 package payment;
 
+import java.util.Locale;
+
 public abstract class BasePaymentMethod implements PaymentMethod {
     private final String name;
 
@@ -13,6 +15,12 @@ public abstract class BasePaymentMethod implements PaymentMethod {
     @Override
     public String getName() {
         return name;
+    }
+
+    @Override
+    public void pay(double amount) {
+        validateAmount(amount);
+        System.out.printf(Locale.US, "-> Оплата %.2f %s%n", amount, getName());
     }
 
     protected void validateAmount(double amount) {
