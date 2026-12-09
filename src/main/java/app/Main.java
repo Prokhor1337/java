@@ -1,5 +1,6 @@
 package app;
 
+import model.BadReportService;
 import model.Circle;
 import model.Drawable;
 import model.Rectangle;
@@ -17,6 +18,7 @@ public class Main {
     public static void main(String[] args) {
         System.setOut(new PrintStream(System.out, true, StandardCharsets.UTF_8));
 
+        // Shape abstractShape = new Shape("Фігура"); // error: Shape is abstract; cannot be instantiated
         Shape shape = new Circle(5.0);
         System.out.println("Фігура: " + shape.getName());
         System.out.printf("Площа: %.2f%n", shape.area());
@@ -24,6 +26,7 @@ public class Main {
         Circle circle = new Circle(3.0);
         Drawable d = circle;
         d.draw();
+        // d.scale(2.0); // error: cannot find symbol - через Drawable метод scale недоступний
         System.out.println("Через Drawable: " + d.describe());
 
         Scalable s = circle;
@@ -38,6 +41,11 @@ public class Main {
         rectangle.draw();
         rectangle.scale(1.5);
         System.out.println("Опис прямокутника: " + rectangle.describe());
+
+        System.out.println();
+        BadReportService badReportService = new BadReportService();
+        System.out.println("Сервіс, що сам створює TextFormatter через new:");
+        System.out.println(badReportService.generateReport("Звіт за місяць", "Усі показники в нормі"));
 
         System.out.println();
         ReportService textReportService = new ReportService(new TextFormatter());

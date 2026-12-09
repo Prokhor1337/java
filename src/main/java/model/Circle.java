@@ -15,6 +15,7 @@ public class Circle extends Shape implements Drawable, Scalable {
         return radius;
     }
 
+    // без цього методу: error: Circle is not abstract and does not override abstract method area() in Shape
     @Override
     public double area() {
         return Math.PI * radius * radius;
@@ -33,6 +34,7 @@ public class Circle extends Shape implements Drawable, Scalable {
         this.radius *= factor;
     }
 
+    // без цього методу: error: class Circle inherits unrelated defaults for describe() from types Drawable and Scalable
     @Override
     public String describe() {
         return Drawable.super.describe() + " | " + Scalable.super.describe();
